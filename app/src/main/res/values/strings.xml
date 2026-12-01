@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">LUT Apply</string>
+
+    <!-- MainActivity -->
+    <string name="title_main">LUT Apply</string>
+    <string name="subtitle_main">Video par cinematic LUT lagao, quality bina giraye</string>
+    <string name="btn_pick_video">📹 Video Select Karo</string>
+    <string name="btn_pick_lut">🎨 LUT (.cube) Select Karo</string>
+    <string name="btn_settings">⚙️ Quality Settings</string>
+    <string name="btn_apply">✨ LUT Apply Karo</string>
+
+    <!-- Settings -->
+    <string name="title_settings">Quality Settings</string>
+    <string name="label_preset_mode">Preset Mode</string>
+    <string name="label_advanced_mode">Advanced Mode (Manual CRF)</string>
+    <string name="label_crf">CRF Value (0 = lossless, 51 = worst)</string>
+    <string name="label_ffmpeg_preset">FFmpeg Preset (speed vs compression)</string>
+    <string name="btn_reset">🔄 Reset to Defaults</string>
+
+    <!-- Messages -->
+    <string name="msg_video_selected">✓ Video select ho gayi</string>
+    <string name="msg_lut_selected">✓ LUT select ho gayi</string>
+    <string name="msg_select_both">Pehle video aur LUT dono select karo</string>
+    <string name="msg_permission_needed">Permission ke bina save nahi hoga</string>
+    <string name="msg_success">Video gallery mein save ho gayi!</string>
+    <string name="msg_reset_done">Settings reset ho gayi</string>
+</resources>
