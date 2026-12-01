@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Play button in safe zone (72x72 area, centered at 54,54) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,36 L76,54 L42,72 Z" />
+    <!-- Small film strip dots -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M36,42 a3,3 0 1,0 0.1,0 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M36,54 a3,3 0 1,0 0.1,0 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M36,66 a3,3 0 1,0 0.1,0 z" />
+</vector>
