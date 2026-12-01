@@ -1,0 +1,12 @@
+<resources>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+
+    <!-- Primary — deep purple (Material 3 default-ish) -->
+    <color name="primary">#FF6750A4</color>
+    <color name="primary_container">#FFEADDFF</color>
+    <color name="on_primary_container">#FF21005D</color>
+
+    <!-- Secondary — teal accent -->
+    <color name="secondary">#FF625B71</color>
+</resources>
