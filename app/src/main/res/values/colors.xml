@@ -2,11 +2,20 @@
     <color name="white">#FFFFFFFF</color>
     <color name="black">#FF000000</color>
 
-    <!-- Primary — deep purple (Material 3 default-ish) -->
-    <color name="primary">#FF6750A4</color>
-    <color name="primary_container">#FFEADDFF</color>
-    <color name="on_primary_container">#FF21005D</color>
+    <color name="primary">#FF5B4CDB</color>
+    <color name="primary_light">#FF7B6FE8</color>
+    <color name="primary_container">#FFE8E5FF</color>
+    <color name="on_primary_container">#FF1C0F6B</color>
 
-    <!-- Secondary — teal accent -->
-    <color name="secondary">#FF625B71</color>
+    <color name="secondary">#FF00B894</color>
+    <color name="secondary_container">#FFD1F4E9</color>
+
+    <color name="success">#FF10B981</color>
+    <color name="error">#FFDC2626</color>
+
+    <color name="background">#FFF8F9FC</color>
+    <color name="surface">#FFFFFFFF</color>
+    <color name="on_surface">#FF1A1C1E</color>
+    <color name="on_surface_variant">#FF5B5F66</color>
+    <color name="outline">#FFE2E4E9</color>
 </resources>
