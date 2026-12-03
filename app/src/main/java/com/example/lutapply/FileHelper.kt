@@ -7,15 +7,12 @@ import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
+import android.provider.OpenableColumns
 import java.io.File
 import java.io.FileOutputStream
 
 object FileHelper {
 
-    /**
-     * Content URI (gallery/file picker) se cache directory mein copy karta hai.
-     * FFmpeg ko real file path chahiye hota hai.
-     */
     fun copyToCache(context: Context, uri: Uri, fileName: String): File {
         val destFile = File(context.cacheDir, fileName)
         context.contentResolver.openInputStream(uri)?.use { input ->
@@ -26,11 +23,34 @@ object FileHelper {
         return destFile
     }
 
-    /**
-     * FFmpeg output ko gallery mein save karta hai.
-     * Android 10+ ke liye MediaStore API, purane ke liye direct file + scan.
-     * Return: gallery URI (share/preview ke liye).
-     */
+    fun getFileName(context: Context, uri: Uri): String {
+        var name = "Unknown"
+        context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
+            val idx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+            if (cursor.moveToFirst() && idx >= 0) {
+                name = cursor.getString(idx) ?: name
+            }
+        }
+        return name
+    }
+
+    fun getFileSize(context: Context, uri: Uri): Long {
+        return try {
+            context.contentResolver.openFileDescriptor(uri, "r")?.use { pfd ->
+                pfd.statSize
+            } ?: 0L
+        } catch (e: Exception) { 0L }
+    }
+
+    fun formatFileSize(bytes: Long): String {
+        return when {
+            bytes < 1024 -> "$bytes B"
+            bytes < 1024 * 1024 -> "${bytes / 1024} KB"
+            bytes < 1024L * 1024 * 1024 -> "${bytes / (1024 * 1024)} MB"
+            else -> String.format("%.1f GB", bytes / (1024.0 * 1024 * 1024))
+        }
+    }
+
     fun saveToGallery(context: Context, sourceFile: File): Uri? {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             saveViaMediaStore(context, sourceFile)
@@ -48,10 +68,7 @@ object FileHelper {
             put(MediaStore.Video.Media.IS_PENDING, 1)
         }
 
-        val collection = MediaStore.Video.Media.getContentUri(
-            MediaStore.VOLUME_EXTERNAL_PRIMARY
-        )
-
+        val collection = MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
         val uri = context.contentResolver.insert(collection, values)
             ?: throw RuntimeException("MediaStore mein entry nahi ban payi")
 
