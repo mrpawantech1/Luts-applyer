@@ -280,32 +280,4 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
-} {
-            try {
-                val videoFile = ensureVideoCached(vUri)
-                val lutFile = ensureLutCached(lUri)
-
-                if (!LutManager.isValidLutFile(lutFile)) {
-                    throw RuntimeException("Invalid .cube LUT file")
-                }
-
-                statusText.text = "Processing full video..."
-                VideoProcessor.applyLut(
-                    context = this@MainActivity,
-                    videoFile = videoFile,
-                    lutFile = lutFile
-                ) { msg -> runOnUiThread { statusText.text = msg } }
-
-                statusText.text = "✓ Done!\nSaved to Gallery → Movies/LUTApply"
-                Toast.makeText(this@MainActivity, "Saved to gallery!", Toast.LENGTH_LONG).show()
-            } catch (e: Exception) {
-                statusText.text = "✗ Error: ${e.message}"
-                Toast.makeText(this@MainActivity, "Error: ${e.message}", Toast.LENGTH_LONG).show()
-            } finally {
-                progressBar.visibility = View.GONE
-                btnPreview.isEnabled = true
-                btnApply.isEnabled = true
-            }
-        }
-    }
 }
