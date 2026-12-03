@@ -30,7 +30,6 @@ class MainActivity : AppCompatActivity() {
     private var lutUri: Uri? = null
     private var pendingAction: (() -> Unit)? = null
 
-    // Cached files (preview ke liye bar bar copy na karna pade)
     private var cachedVideoFile: File? = null
     private var cachedLutFile: File? = null
     private var cachedVideoUri: Uri? = null
@@ -54,7 +53,7 @@ class MainActivity : AppCompatActivity() {
         if (result.resultCode == Activity.RESULT_OK) {
             result.data?.data?.let { uri ->
                 videoUri = uri
-                cachedVideoFile = null  // naya video, cache reset
+                cachedVideoFile = null
                 val name = FileHelper.getFileName(this, uri)
                 val size = FileHelper.formatFileSize(FileHelper.getFileSize(this, uri))
                 txtVideoName.text = name
@@ -72,7 +71,7 @@ class MainActivity : AppCompatActivity() {
         if (result.resultCode == Activity.RESULT_OK) {
             result.data?.data?.let { uri ->
                 lutUri = uri
-                cachedLutFile = null  // naya LUT, cache reset
+                cachedLutFile = null
                 val name = FileHelper.getFileName(this, uri)
                 val size = FileHelper.formatFileSize(FileHelper.getFileSize(this, uri))
                 txtLutName.text = name
@@ -138,10 +137,6 @@ class MainActivity : AppCompatActivity() {
         btnPreview.isEnabled = ready
     }
 
-    // ============================================
-    // PREVIEW LOGIC
-    // ============================================
-
     private fun showPreview() {
         val vUri = videoUri ?: return
         val lUri = lutUri ?: return
@@ -153,7 +148,6 @@ class MainActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
             try {
-                // Files ek baar cache karo (agar pehle se hai toh reuse)
                 val videoFile = ensureVideoCached(vUri)
                 val lutFile = ensureLutCached(lUri)
 
@@ -187,7 +181,6 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        // Custom dialog layout programmatic build
         val container = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             setPadding(16, 16, 16, 16)
@@ -211,18 +204,12 @@ class MainActivity : AppCompatActivity() {
         container.addView(lutImage)
 
         AlertDialog.Builder(this)
-            .setTitle("Preview: Original (Left)  →  LUT (Right)")
+            .setTitle("Preview: Original (Left) → LUT (Right)")
             .setView(container)
-            .setPositiveButton("Apply to Video") { _, _ ->
-                startApply()
-            }
+            .setPositiveButton("Apply to Video") { _, _ -> startApply() }
             .setNegativeButton("Cancel", null)
             .show()
     }
-
-    // ============================================
-    // APPLY LOGIC
-    // ============================================
 
     private fun ensureVideoCached(uri: Uri): File {
         if (cachedVideoUri != uri || cachedVideoFile == null || !cachedVideoFile!!.exists()) {
@@ -266,6 +253,34 @@ class MainActivity : AppCompatActivity() {
         btnApply.isEnabled = false
 
         lifecycleScope.launch {
+            try {
+                val videoFile = ensureVideoCached(vUri)
+                val lutFile = ensureLutCached(lUri)
+
+                if (!LutManager.isValidLutFile(lutFile)) {
+                    throw RuntimeException("Invalid .cube LUT file")
+                }
+
+                statusText.text = "Processing full video..."
+                VideoProcessor.applyLut(
+                    context = this@MainActivity,
+                    videoFile = videoFile,
+                    lutFile = lutFile
+                ) { msg -> runOnUiThread { statusText.text = msg } }
+
+                statusText.text = "✓ Done!\nSaved to Gallery → Movies/LUTApply"
+                Toast.makeText(this@MainActivity, "Saved to gallery!", Toast.LENGTH_LONG).show()
+            } catch (e: Exception) {
+                statusText.text = "✗ Error: ${e.message}"
+                Toast.makeText(this@MainActivity, "Error: ${e.message}", Toast.LENGTH_LONG).show()
+            } finally {
+                progressBar.visibility = View.GONE
+                btnPreview.isEnabled = true
+                btnApply.isEnabled = true
+            }
+        }
+    }
+} {
             try {
                 val videoFile = ensureVideoCached(vUri)
                 val lutFile = ensureLutCached(lUri)
