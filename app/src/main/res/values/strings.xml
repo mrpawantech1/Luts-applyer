@@ -1,7 +1,6 @@
 <resources>
     <string name="app_name">LUT Apply</string>
 
-    <!-- Main screen -->
     <string name="app_title">LUT Apply</string>
     <string name="app_subtitle">Cinematic looks. Zero quality loss.</string>
 
@@ -22,7 +21,6 @@
     <string name="settings_label">Quality Settings</string>
     <string name="preview_title">Preview: Original → LUT</string>
 
-    <!-- Settings screen -->
     <string name="title_settings">Quality Settings</string>
     <string name="section_mode">QUALITY MODE</string>
     <string name="section_advanced">ADVANCED</string>
@@ -35,7 +33,6 @@
     <string name="label_ffmpeg_preset">FFmpeg Preset</string>
     <string name="btn_reset">Reset to Defaults</string>
 
-    <!-- Messages -->
     <string name="msg_video_selected">Video loaded</string>
     <string name="msg_lut_selected">LUT loaded</string>
     <string name="msg_select_both">Select both video and LUT first</string>
