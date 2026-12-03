@@ -1,27 +1,45 @@
 <resources>
     <string name="app_name">LUT Apply</string>
 
-    <!-- MainActivity -->
-    <string name="title_main">LUT Apply</string>
-    <string name="subtitle_main">Video par cinematic LUT lagao, quality bina giraye</string>
-    <string name="btn_pick_video">📹 Video Select Karo</string>
-    <string name="btn_pick_lut">🎨 LUT (.cube) Select Karo</string>
-    <string name="btn_settings">⚙️ Quality Settings</string>
-    <string name="btn_apply">✨ LUT Apply Karo</string>
+    <!-- Main screen -->
+    <string name="app_title">LUT Apply</string>
+    <string name="app_subtitle">Cinematic looks. Zero quality loss.</string>
 
-    <!-- Settings -->
+    <string name="label_video">VIDEO</string>
+    <string name="label_look">CINEMATIC LOOK</string>
+    <string name="label_settings">QUALITY</string>
+
+    <string name="video_none">No video selected</string>
+    <string name="lut_none">No LUT selected</string>
+    <string name="tap_to_select">Tap to choose</string>
+
+    <string name="btn_choose_video">Choose Video</string>
+    <string name="btn_choose_lut">Choose LUT</string>
+    <string name="btn_change">Change</string>
+    <string name="btn_preview">👁 Preview Frame</string>
+    <string name="btn_apply">Apply LUT</string>
+
+    <string name="settings_label">Quality Settings</string>
+    <string name="preview_title">Preview: Original → LUT</string>
+
+    <!-- Settings screen -->
     <string name="title_settings">Quality Settings</string>
-    <string name="label_preset_mode">Preset Mode</string>
-    <string name="label_advanced_mode">Advanced Mode (Manual CRF)</string>
-    <string name="label_crf">CRF Value (0 = lossless, 51 = worst)</string>
-    <string name="label_ffmpeg_preset">FFmpeg Preset (speed vs compression)</string>
-    <string name="btn_reset">🔄 Reset to Defaults</string>
+    <string name="section_mode">QUALITY MODE</string>
+    <string name="section_advanced">ADVANCED</string>
+    <string name="section_summary">CURRENT SETUP</string>
+    <string name="label_preset_mode">Preset</string>
+    <string name="label_advanced_mode">Advanced Mode</string>
+    <string name="label_advanced_desc">Manual CRF aur FFmpeg preset control</string>
+    <string name="label_crf">CRF Value</string>
+    <string name="label_crf_hint">0 = lossless, 51 = worst</string>
+    <string name="label_ffmpeg_preset">FFmpeg Preset</string>
+    <string name="btn_reset">Reset to Defaults</string>
 
     <!-- Messages -->
-    <string name="msg_video_selected">✓ Video select ho gayi</string>
-    <string name="msg_lut_selected">✓ LUT select ho gayi</string>
-    <string name="msg_select_both">Pehle video aur LUT dono select karo</string>
-    <string name="msg_permission_needed">Permission ke bina save nahi hoga</string>
-    <string name="msg_success">Video gallery mein save ho gayi!</string>
-    <string name="msg_reset_done">Settings reset ho gayi</string>
+    <string name="msg_video_selected">Video loaded</string>
+    <string name="msg_lut_selected">LUT loaded</string>
+    <string name="msg_select_both">Select both video and LUT first</string>
+    <string name="msg_permission_needed">Storage permission required</string>
+    <string name="msg_success">Saved to gallery!</string>
+    <string name="msg_reset_done">Settings reset</string>
 </resources>
