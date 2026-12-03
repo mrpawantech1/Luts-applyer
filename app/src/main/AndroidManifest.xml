@@ -2,15 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Android 13+ (API 33+) ke liye -->
     <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
-
-    <!-- Android 12L aur usse purane (API 32 tak) ke liye -->
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
-
-    <!-- Android 9 aur usse purane (API 28 tak) ke liye gallery save -->
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28"
@@ -39,6 +34,7 @@
             android:name=".SettingsActivity"
             android:exported="false"
             android:screenOrientation="portrait"
+            android:theme="@style/Theme.LutApply.Settings"
             android:label="Quality Settings" />
 
     </application>
